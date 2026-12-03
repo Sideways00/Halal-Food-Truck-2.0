@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -25.8451, y: -34.1276, z: 0}
-  m_LocalScale: {x: 1.3846167, y: 1.494979, z: 1}
+  m_LocalScale: {x: 1.9034326, y: 1.9690369, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9bde88f6eb521b4bad51341f7ec6676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient2D
-  ingredientID: 'yellow rice '
+  ingredientID: YellowRice
 --- !u!61 &3926219034112734575
 BoxCollider2D:
   m_ObjectHideFlags: 0
