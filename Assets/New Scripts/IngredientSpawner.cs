@@ -1,22 +1,23 @@
 using UnityEngine;
 
-public class IngredientSpawner : MonoBehaviour
+public class IngredientSpawner2D : MonoBehaviour
 {
-    public GameObject ingredientPrefab;
+    [Header("Food Settings")]
+    public GameObject foodPrefab;
     public Transform spawnPoint;
 
-    public void SpawnIngredient()
+    public void SpawnFood()
     {
-        if (ingredientPrefab == null || spawnPoint == null)
+        if (foodPrefab == null)
         {
-            Debug.LogError("Missing ingredient prefab or spawn point!");
+            Debug.LogWarning("Food prefab is missing!");
             return;
         }
 
-        Instantiate(
-            ingredientPrefab,
-            spawnPoint.position,
-            Quaternion.identity
-        );
+        Vector3 position = spawnPoint != null
+            ? spawnPoint.position
+            : Vector3.zero;
+
+        Instantiate(foodPrefab, position, Quaternion.identity);
     }
 }
