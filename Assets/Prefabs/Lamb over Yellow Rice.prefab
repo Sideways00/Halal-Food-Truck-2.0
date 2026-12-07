@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7250981006950552196}
   - component: {fileID: 6278066188049654044}
   - component: {fileID: 1589790357870772700}
+  - component: {fileID: 8034095164095802912}
   m_Layer: 0
   m_Name: Lamb over Yellow Rice
   m_TagString: Untagged
@@ -151,3 +152,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 942ce00722c51264f9442ad3f1408266, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IngredientDrag2D
+--- !u!114 &8034095164095802912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6020723210640637664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9bde88f6eb521b4bad51341f7ec6676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ingredient2D
+  ingredientID: Lamb over Yellow Rice

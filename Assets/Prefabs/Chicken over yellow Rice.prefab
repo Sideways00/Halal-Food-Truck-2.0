@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 1366786718746162640}
   - component: {fileID: 7452508198174914507}
   - component: {fileID: -7407422778302363425}
+  - component: {fileID: 7502091733751848652}
   m_Layer: 0
   m_Name: Chicken over yellow Rice
   m_TagString: Untagged
@@ -179,3 +180,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &7502091733751848652
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1021763112689975968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9bde88f6eb521b4bad51341f7ec6676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ingredient2D
+  ingredientID: 'Chicken over Yellow Rice '

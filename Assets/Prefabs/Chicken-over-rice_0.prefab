@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8956219772269796526}
   - component: {fileID: 6054427427301509075}
   - component: {fileID: 4408462652081742097}
+  - component: {fileID: 564720158129128010}
   m_Layer: 0
   m_Name: Chicken-over-rice_0
   m_TagString: Untagged
@@ -179,3 +180,16 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!114 &564720158129128010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4520334881181531593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9bde88f6eb521b4bad51341f7ec6676, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Ingredient2D
+  ingredientID: Chicken over White Rice

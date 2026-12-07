@@ -40,6 +40,36 @@ public class IngredientDrag2D : MonoBehaviour
     {
         isDragging = false;
 
+        Vector3 mousePosition =
+            mainCamera.ScreenToWorldPoint(Input.mousePosition);
+
+        Collider2D[] hits =
+            Physics2D.OverlapPointAll(mousePosition);
+
+        Ingredient2D ingredient =
+            GetComponentInParent<Ingredient2D>();
+
+        if (ingredient != null)
+        {
+            foreach (Collider2D hit in hits)
+            {
+                CustomerOrder customer =
+                    hit.GetComponentInParent<CustomerOrder>();
+
+                if (customer != null)
+                {
+                    bool accepted =
+                        customer.TryAcceptMeal(ingredient.ingredientID);
+
+                    if (accepted)
+                    {
+                        Destroy(gameObject);
+                        return;
+                    }
+                }
+            }
+        }
+
         FoodAssembly2D assembly =
             FindObjectOfType<FoodAssembly2D>();
 

@@ -13,15 +13,13 @@ public class FoodAssembly2D : MonoBehaviour
 {
     public FoodRecipe[] recipes;
 
-    private List<Ingredient2D> ingredients =
-        new List<Ingredient2D>();
+    private List<Ingredient2D> ingredients = new List<Ingredient2D>();
 
     private bool isCombining = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        Ingredient2D ingredient =
-            other.GetComponentInParent<Ingredient2D>();
+        Ingredient2D ingredient = other.GetComponentInParent<Ingredient2D>();
 
         if (ingredient == null) return;
 
@@ -29,8 +27,7 @@ public class FoodAssembly2D : MonoBehaviour
         {
             ingredients.Add(ingredient);
 
-            Debug.Log("Detected ingredient: " +
-                      ingredient.ingredientID);
+            Debug.Log("Detected ingredient: " + ingredient.ingredientID);
 
             TryCombine();
         }
@@ -38,8 +35,7 @@ public class FoodAssembly2D : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        Ingredient2D ingredient =
-            other.GetComponentInParent<Ingredient2D>();
+        Ingredient2D ingredient = other.GetComponentInParent<Ingredient2D>();
 
         if (ingredient != null)
         {
@@ -53,8 +49,7 @@ public class FoodAssembly2D : MonoBehaviour
 
         ingredients.RemoveAll(item => item == null);
 
-        Debug.Log("Checking recipes. Ingredient count: " +
-                  ingredients.Count);
+        Debug.Log("Checking recipes. Ingredient count: " + ingredients.Count);
 
         foreach (FoodRecipe recipe in recipes)
         {
@@ -68,17 +63,14 @@ public class FoodAssembly2D : MonoBehaviour
 
     private bool MatchesRecipe(FoodRecipe recipe)
     {
-        if (ingredients.Count !=
-            recipe.requiredIngredients.Length)
+        if (ingredients.Count != recipe.requiredIngredients.Length)
             return false;
 
-        List<string> remaining =
-            new List<string>(recipe.requiredIngredients);
+        List<string> remaining = new List<string>(recipe.requiredIngredients);
 
         foreach (Ingredient2D ingredient in ingredients)
         {
-            int index = remaining.IndexOf(
-                ingredient.ingredientID);
+            int index = remaining.IndexOf(ingredient.ingredientID);
 
             if (index == -1)
                 return false;
@@ -106,10 +98,7 @@ public class FoodAssembly2D : MonoBehaviour
         if (recipe.completedMealPrefab != null)
         {
             Instantiate(
-                recipe.completedMealPrefab,
-                transform.position,
-                Quaternion.identity
-            );
+                recipe.completedMealPrefab,transform.position,Quaternion.identity);
         }
         else
         {
