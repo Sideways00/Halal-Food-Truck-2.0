@@ -15,8 +15,7 @@ public class IngredientDrag2D : MonoBehaviour
 
     void OnMouseDown()
     {
-        Vector3 mousePosition =
-            mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
 
         mousePosition.z = objectZ;
 

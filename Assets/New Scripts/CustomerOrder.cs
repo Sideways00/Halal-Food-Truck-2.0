@@ -12,7 +12,7 @@ public class CustomerOrder : MonoBehaviour
     private CustomerMovement movement;
     private Transform exitPoint;
 
-    private List<string> remainingMeals = new List<string>();
+    public List<string> remainingMeals = new List<string>();
 
     private bool orderReady = false;
     private bool orderCompleted = false;
@@ -53,15 +53,13 @@ public class CustomerOrder : MonoBehaviour
         remainingMeals.Clear();
         orderCompleted = false;
 
-        List<string> choices =
-            new List<string>(availableMeals);
+        List<string> choices = new List<string>(availableMeals);
 
         int orderSize = UnityEngine.Random.Range(1, 3);
 
         for (int i = 0; i < orderSize; i++)
         {
-            int randomIndex =
-                UnityEngine.Random.Range(0, choices.Count);
+            int randomIndex = UnityEngine.Random.Range(0, choices.Count);
 
             remainingMeals.Add(choices[randomIndex]);
             choices.RemoveAt(randomIndex);

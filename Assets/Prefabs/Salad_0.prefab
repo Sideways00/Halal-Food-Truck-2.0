@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9bde88f6eb521b4bad51341f7ec6676, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ingredient2D
-  ingredientID: salad
+  ingredientID: Salad
 --- !u!61 &-4470098659703548189
 BoxCollider2D:
   m_ObjectHideFlags: 0
