@@ -305,7 +305,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CustomerOrder
   orderText: {fileID: 1354454016255342756}
   leaveDelay: 2
-  remainingMeals: []
+  remainingMeals:
+  - 'Chicken over Yellow Rice '
+  - 
+  - 
+  - 
+  - 
 --- !u!1 &6187369019695822246
 GameObject:
   m_ObjectHideFlags: 0

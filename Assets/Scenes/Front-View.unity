@@ -579,7 +579,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Yelliw Rice
+  m_text: 'Yellow Rice
 
 '
   m_isRightToLeft: 0
@@ -2717,7 +2717,7 @@ MonoBehaviour:
     - Lamb
     - white rice
     completedMealPrefab: {fileID: 7708085371563124652, guid: 5157c3a4806251a49856afde7e75a95c, type: 3}
-  - recipeName: 'Chicken over YellowRice '
+  - recipeName: Chicken over Yellow Rice
     requiredIngredients:
     - chicken
     - YellowRice
