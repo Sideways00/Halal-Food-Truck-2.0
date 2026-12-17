@@ -1,19 +1,22 @@
-using System.Collections;
 using UnityEngine;
+using System.Collections;
 
 public class CustomerSpawner : MonoBehaviour
 {
+    [Header("Customer Setup")]
     public GameObject[] customerPrefabs;
     public Transform spawnPoint;
     public Transform exitPoint;
     public Transform[] stopLocations;
-    public float spawnInterval = 5f;
 
-    private bool[] stopOccupied;
+    [Header("Difficulty Settings")]
+    public float spawnInterval = 5f;
+    public bool[] stopOccupied;
 
     void Start()
     {
         stopOccupied = new bool[stopLocations.Length];
+
         StartCoroutine(SpawnCustomers());
     }
 
@@ -21,8 +24,10 @@ public class CustomerSpawner : MonoBehaviour
     {
         while (true)
         {
-            yield return new WaitForSeconds(spawnInterval);
+            // Wait according to current difficulty
+            yield return new WaitForSeconds(GetSpawnInterval());
 
+            // Find an available customer location
             for (int i = 0; i < stopLocations.Length; i++)
             {
                 if (!stopOccupied[i])
@@ -38,30 +43,58 @@ public class CustomerSpawner : MonoBehaviour
     {
         int randomCustomer = Random.Range(0, customerPrefabs.Length);
 
-        GameObject customer = Instantiate(
+        GameObject newCustomer = Instantiate(
             customerPrefabs[randomCustomer],
             spawnPoint.position,
             Quaternion.identity
         );
 
+        CustomerMovement movement =
+            newCustomer.GetComponent<CustomerMovement>();
+
+        CustomerOrder order =
+            newCustomer.GetComponent<CustomerOrder>();
+
+        if (movement == null)
+        {
+            Debug.LogError("Customer prefab is missing CustomerMovement!");
+            Destroy(newCustomer);
+            return;
+        }
+
+        if (order != null)
+        {
+            order.SetExitPoint(exitPoint);
+        }
+
         stopOccupied[stopIndex] = true;
 
-        CustomerMovement movement =
-            customer.GetComponent<CustomerMovement>();
-
-        CustomerOrder customerOrder =
-            customer.GetComponent<CustomerOrder>();
-
-        if (customerOrder != null)
-        {
-            customerOrder.SetExitPoint(exitPoint);
-        }
+        int occupiedIndex = stopIndex;
 
         movement.OnCustomerLeft += () =>
         {
-            stopOccupied[stopIndex] = false;
+            stopOccupied[occupiedIndex] = false;
         };
 
         movement.GoToStop(stopLocations[stopIndex]);
+    }
+
+    float GetSpawnInterval()
+    {
+        if (GameManager.Instance == null)
+            return spawnInterval;
+
+        int served = GameManager.Instance.CustomersServedCount;
+
+        if (served >= 15)
+            return 2f;
+
+        if (served >= 10)
+            return 3f;
+
+        if (served >= 5)
+            return 4f;
+
+        return 5f;
     }
 }

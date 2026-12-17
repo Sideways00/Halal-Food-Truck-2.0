@@ -1,18 +1,20 @@
 using UnityEngine;
 using TMPro;
-using System;
 using System.Collections;
 using System.Collections.Generic;
 
 public class CustomerOrder : MonoBehaviour
 {
+    [Header("Order Display")]
     public TMP_Text orderText;
     public float leaveDelay = 2f;
 
+    [Header("Customer Movement")]
     private CustomerMovement movement;
     private Transform exitPoint;
 
-    public List<string> remainingMeals = new List<string>();
+    [Header("Order Information")]
+    private List<string> remainingMeals = new List<string>();
 
     private bool orderReady = false;
     private bool orderCompleted = false;
@@ -26,116 +28,139 @@ public class CustomerOrder : MonoBehaviour
         "Salad"
     };
 
-    void Awake()
+    void Start()
     {
         movement = GetComponent<CustomerMovement>();
+        GenerateOrder();
     }
 
-    void OnEnable()
-    {
-        if (movement != null)
-            movement.OnReachedStop += GenerateOrder;
-    }
-
-    void OnDisable()
-    {
-        if (movement != null)
-            movement.OnReachedStop -= GenerateOrder;
-    }
-
+    // Allows CustomerSpawner to assign the exit location
     public void SetExitPoint(Transform point)
     {
         exitPoint = point;
     }
 
+    // Generate a random order of one or two meals
     void GenerateOrder()
     {
         remainingMeals.Clear();
-        orderCompleted = false;
 
-        List<string> choices = new List<string>(availableMeals);
+        int numberOfMeals = Random.Range(1, 3);
 
-        int orderSize = UnityEngine.Random.Range(1, 3);
+        List<string> possibleMeals =
+            new List<string>(availableMeals);
 
-        for (int i = 0; i < orderSize; i++)
+        for (int i = 0; i < numberOfMeals; i++)
         {
-            int randomIndex = UnityEngine.Random.Range(0, choices.Count);
+            int randomIndex = Random.Range(0, possibleMeals.Count);
 
-            remainingMeals.Add(choices[randomIndex]);
-            choices.RemoveAt(randomIndex);
+            remainingMeals.Add(possibleMeals[randomIndex]);
+            possibleMeals.RemoveAt(randomIndex);
         }
 
         orderReady = true;
         UpdateOrderDisplay();
-
-        Debug.Log("Customer ordered: " +
-            string.Join(", ", remainingMeals));
     }
 
-    public bool TryAcceptMeal(string mealID, GameObject deliveredMeal)
+    // Check and accept a delivered meal
+    public bool TryAcceptMeal(string mealID, GameObject deliveredFood = null)
     {
         if (!orderReady || orderCompleted)
             return false;
 
-        // Check if the delivered meal is incorrect
+        // Reject incorrect meals
         if (!remainingMeals.Contains(mealID))
         {
-            Debug.Log("Wrong meal: " + mealID);
+            Debug.Log("Incorrect meal delivered: " + mealID);
 
-            // Destroy the incorrectly delivered meal
-            if (deliveredMeal != null)
-            {
-                Destroy(deliveredMeal);
-            }
+            if (deliveredFood != null)
+                Destroy(deliveredFood);
 
             return false;
         }
 
-        // Correct meal delivery
+        // Remove the correctly delivered meal
         remainingMeals.Remove(mealID);
 
-        Debug.Log("Meal accepted: " + mealID);
+        if (deliveredFood != null)
+            Destroy(deliveredFood);
+
+        Debug.Log("Correct meal delivered: " + mealID);
+
+        // Award money for the delivered meal
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.AddMoneyForMeal(mealID);
+        }
+        else
+        {
+            Debug.LogWarning("GameManager instance not found!");
+        }
 
         UpdateOrderDisplay();
 
-        // Check if the entire order is complete
+        // Check whether the entire order is complete
         if (remainingMeals.Count == 0)
         {
-            orderCompleted = true;
-            orderReady = false;
-
-            StartCoroutine(LeaveAfterDelay());
+            CompleteOrder();
         }
 
         return true;
     }
 
+    // Complete the customer's order
+    void CompleteOrder()
+    {
+        if (orderCompleted)
+            return;
+
+        orderCompleted = true;
+
+        Debug.Log("Customer order completed!");
+
+        // Count one customer served
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.CustomerServed();
+        }
+
+        StartCoroutine(LeaveAfterDelay());
+    }
+
+    // Update the order above the customer's head
     void UpdateOrderDisplay()
     {
-        if (orderText == null) return;
+        if (orderText == null)
+            return;
 
         if (remainingMeals.Count == 0)
         {
             orderText.text = "Order Complete!";
+            return;
         }
-        else
+
+        orderText.text = "Order:\n";
+
+        foreach (string meal in remainingMeals)
         {
-            orderText.text = "Order:\n" +
-                string.Join("\n", remainingMeals);
+            orderText.text += meal + "\n";
         }
     }
 
+    // Send the customer away after their order is completed
     IEnumerator LeaveAfterDelay()
     {
         yield return new WaitForSeconds(leaveDelay);
 
-        if (exitPoint != null && movement != null)
+        if (movement != null && exitPoint != null)
         {
             movement.LeaveCustomer(exitPoint.position);
         }
         else
         {
-            Debug.LogWarning("Customer exit point is missing!");
+            Debug.LogWarning(
+                "CustomerMovement or Exit Point is missing!"
+            );
         }
     }
 }
