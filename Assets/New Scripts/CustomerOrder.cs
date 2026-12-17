@@ -72,23 +72,33 @@ public class CustomerOrder : MonoBehaviour
             string.Join(", ", remainingMeals));
     }
 
-    public bool TryAcceptMeal(string mealID)
+    public bool TryAcceptMeal(string mealID, GameObject deliveredMeal)
     {
         if (!orderReady || orderCompleted)
             return false;
 
+        // Check if the delivered meal is incorrect
         if (!remainingMeals.Contains(mealID))
         {
             Debug.Log("Wrong meal: " + mealID);
+
+            // Destroy the incorrectly delivered meal
+            if (deliveredMeal != null)
+            {
+                Destroy(deliveredMeal);
+            }
+
             return false;
         }
 
+        // Correct meal delivery
         remainingMeals.Remove(mealID);
 
         Debug.Log("Meal accepted: " + mealID);
 
         UpdateOrderDisplay();
 
+        // Check if the entire order is complete
         if (remainingMeals.Count == 0)
         {
             orderCompleted = true;

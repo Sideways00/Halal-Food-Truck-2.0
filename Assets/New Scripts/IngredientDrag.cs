@@ -15,7 +15,8 @@ public class IngredientDrag2D : MonoBehaviour
 
     void OnMouseDown()
     {
-        Vector3 mousePosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
+        Vector3 mousePosition =
+            mainCamera.ScreenToWorldPoint(Input.mousePosition);
 
         mousePosition.z = objectZ;
 
@@ -57,14 +58,17 @@ public class IngredientDrag2D : MonoBehaviour
 
                 if (customer != null)
                 {
-                    bool accepted =
-                        customer.TryAcceptMeal(ingredient.ingredientID);
+                    bool accepted = customer.TryAcceptMeal(
+                        ingredient.ingredientID,
+                        gameObject
+                    );
 
                     if (accepted)
                     {
                         Destroy(gameObject);
-                        return;
                     }
+
+                    return;
                 }
             }
         }
